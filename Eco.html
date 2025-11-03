@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoMove — Electric Bikes & Scooters</title>
+  <meta name="description" content="Electric bikes, accessories and services — demo site inspired by eco-move.co.uk" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {--brand:#00bfa6;--nav:#063a3a;}
+    body {font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;}
+    .page {display:none;}
+    .active {display:block;}
+    img[loading="lazy"] {filter:blur(5px);transition:filter 0.4s ease;}
+    img[data-loaded="true"] {filter:blur(0);}
+    .animate-slide {animation: slide 15s infinite linear;}
+    @keyframes slide {
+      0% {transform: translateX(0);}
+      50% {transform: translateX(-50%);}
+      100% {transform: translateX(0);}
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Promo bar -->
+  <div class="bg-gradient-to-r from-green-400 to-teal-400 text-white text-sm py-2">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+      <div>🚚 Free collection & 0% finance available — Call us: +44 117 123 4567</div>
+      <div><button onclick="showPage('home')" class="underline">Home</button></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-6">
+      <a href="#" onclick="showPage('home')" class="flex items-center gap-3">
+        <img src="https://eco-move.co.uk/wp-content/uploads/2022/04/ecomove-logo.png" alt="EcoMove Logo" class="h-12 w-40 object-contain"/>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6">
+        <button onclick="showPage('home')" class="hover:text-[var(--brand)]">Home</button>
+        <button onclick="showPage('fleet')" class="hover:text-[var(--brand)]">E-Bikes</button>
+        <button onclick="showPage('accessories')" class="hover:text-[var(--brand)]">Accessories</button>
+        <button onclick="showPage('about')" class="hover:text-[var(--brand)]">About</button>
+        <button onclick="showPage('contact')" class="hover:text-[var(--brand)]">Contact</button>
+      </nav>
+      <button onclick="showPage('book')" class="px-4 py-2 rounded bg-[var(--brand)] text-white text-sm">Book Service</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <div id="home" class="page active">
+    <!-- Animated banner -->
+    <section class="relative overflow-hidden h-64 md:h-96 bg-gradient-to-r from-teal-600 to-green-500 text-white flex items-center">
+      <div class="absolute inset-0 bg-[url('https://eco-move.co.uk/wp-content/uploads/2021/06/EcoMove-Storefront-Bristol.jpg')] bg-cover bg-center opacity-50"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <h1 class="text-3xl md:text-5xl font-bold mb-3">Discover Bristol’s No.1 E-Bike Store</h1>
+        <p class="text-lg mb-6">Try before you buy — explore electric bikes and scooters built for your lifestyle.</p>
+        <div class="flex gap-4">
+          <button onclick="showPage('fleet')" class="px-5 py-2 rounded bg-white text-[var(--brand)] font-semibold">Shop Now</button>
+          <button onclick="showPage('book')" class="px-5 py-2 rounded bg-[var(--brand)] text-white font-semibold">Book a Test Ride</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cycling animation strip -->
+    <div class="bg-white overflow-hidden border-t border-b border-gray-200 py-4">
+      <div class="flex animate-slide gap-12">
+        <img src="https://eco-move.co.uk/wp-content/uploads/2023/02/Raleigh-Motus-Electric-Bike.jpg" class="h-24 rounded" alt="bike1">
+        <img src="https://eco-move.co.uk/wp-content/uploads/2023/05/Yuba-Kombi-E5-Electric-Cargo-Bike.jpg" class="h-24 rounded" alt="bike2">
+        <img src="https://eco-move.co.uk/wp-content/uploads/2023/03/MiRider-One-Folding-Electric-Bike.jpg" class="h-24 rounded" alt="bike3">
+        <img src="https://eco-move.co.uk/wp-content/uploads/2022/11/Yuba-Spicy-Curry-Electric-Cargo-Bike-Blue.jpg" class="h-24 rounded" alt="bike4">
+      </div>
+    </div>
+
+    <!-- Featured products -->
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <h2 class="text-2xl font-bold mb-6 text-center">Featured E-Bikes</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6" id="featured-products"></div>
+    </section>
+
+    <!-- Brands we sell -->
+    <section class="bg-teal-50 py-8">
+      <h3 class="text-center text-xl font-semibold mb-4">Brands We Sell</h3>
+      <div class="flex justify-center gap-8 flex-wrap">
+        <img src="https://eco-move.co.uk/wp-content/uploads/2023/05/yuba-logo.png" class="h-12" alt="Yuba">
+        <img src="https://eco-move.co.uk/wp-content/uploads/2023/03/raleigh-logo.png" class="h-12" alt="Raleigh">
+        <img src="https://eco-move.co.uk/wp-content/uploads/2023/04/mirider-logo.png" class="h-12" alt="MiRider">
+        <img src="https://eco-move.co.uk/wp-content/uploads/2023/04/mycle-logo.png" class="h-12" alt="Mycle">
+      </div>
+    </section>
+
+    <!-- Our services -->
+    <section class="bg-white py-12">
+      <h3 class="text-center text-2xl font-bold mb-6">Our Services</h3>
+      <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 px-4">
+        <div class="bg-teal-100 p-6 rounded-lg shadow">
+          <h4 class="font-semibold text-lg mb-2">E-Bike Servicing</h4>
+          <p>We provide full electric bike maintenance and repair with certified technicians.</p>
+        </div>
+        <div class="bg-green-100 p-6 rounded-lg shadow">
+          <h4 class="font-semibold text-lg mb-2">Test Rides</h4>
+          <p>Book a free test ride on our latest models and feel the power of electric travel.</p>
+        </div>
+        <div class="bg-yellow-100 p-6 rounded-lg shadow">
+          <h4 class="font-semibold text-lg mb-2">Finance Options</h4>
+          <p>Enjoy 0% finance plans to make your eco-friendly journey affordable and simple.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- E-Bikes -->
+  <div id="fleet" class="page">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <h2 class="text-3xl font-bold mb-8 text-center">Explore Our Electric Bikes</h2>
+      <div id="bike-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </div>
+
+  <!-- Accessories -->
+  <div id="accessories" class="page">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <h2 class="text-3xl font-bold mb-8 text-center">Accessories</h2>
+      <div id="accessory-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </div>
+
+  <!-- About -->
+  <div id="about" class="page">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <h2 class="text-3xl font-bold mb-6">About EcoMove</h2>
+      <p class="text-gray-700 leading-relaxed">EcoMove is Bristol’s leading e-mobility retailer offering a premium range of electric bikes, scooters, and accessories. Our mission is to promote sustainable urban commuting through quality, service, and community.</p>
+      <img loading="lazy" src="https://eco-move.co.uk/wp-content/uploads/2022/12/electric-bike-bristol-shop-inside.jpg" class="rounded shadow-lg mt-6" alt="EcoMove store">
+    </section>
+  </div>
+
+  <!-- Book Service -->
+  <div id="book" class="page">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <h2 class="text-3xl font-bold mb-6 text-center">Book a Service</h2>
+      <form class="max-w-2xl mx-auto bg-white p-6 rounded shadow grid gap-4">
+        <input type="text" placeholder="Full Name" class="border p-2 rounded" required>
+        <input type="email" placeholder="Email Address" class="border p-2 rounded" required>
+        <input type="text" placeholder="Bike Model" class="border p-2 rounded" required>
+        <select class="border p-2 rounded">
+          <option>General Service</option>
+          <option>Battery Check</option>
+          <option>Brake Adjustment</option>
+        </select>
+        <input type="date" class="border p-2 rounded">
+        <textarea placeholder="Additional Notes" class="border p-2 rounded"></textarea>
+        <button class="bg-[var(--brand)] text-white py-2 rounded">Submit Booking</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Contact -->
+  <div id="contact" class="page">
+    <section class="max-w-7xl mx-auto px-6 py-12">
+      <h2 class="text-3xl font-bold mb-6">Contact Us</h2>
+      <p class="text-gray-700 mb-4">We’d love to hear from you! Reach out for sales, service, or general inquiries.</p>
+      <p><strong>📍 Address:</strong> 45 Feeder Road, Bristol BS2 0SE, UK</p>
+      <p><strong>☎ Phone:</strong> +44 117 123 4567</p>
+      <p><strong>✉ Email:</strong> info@ecomove-demo.co.uk</p>
+      <img loading="lazy" src="https://eco-move.co.uk/wp-content/uploads/2022/04/electric-bike-bristol-map.png" class="mt-6 rounded shadow">
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[var(--nav)] text-white mt-12">
+    <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="font-semibold">EcoMove</h4>
+        <p class="text-sm mt-2">Quality electric transport in Bristol. Visit our demo store or explore online.</p>
+      </div>
+      <div>
+        <h5 class="font-semibold">Quick Links</h5>
+        <ul class="mt-2 text-sm space-y-1">
+          <li><button onclick="showPage('about')">About</button></li>
+          <li><button onclick="showPage('contact')">Contact</button></li>
+          <li><button onclick="showPage('fleet')">E-Bikes</button></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-semibold">Opening Hours</h5>
+        <p class="mt-2 text-sm">Mon–Sat 9:00–18:00</p>
+      </div>
+    </div>
+    <div class="text-center text-sm border-t border-teal-700/30 py-3">
+      © <span id="yr"></span> EcoMove Demo | Sustainable Mobility for All
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    const featured = [
+      {name:'Yuba Spicy Curry', price:5349, img:'https://eco-move.co.uk/wp-content/uploads/2022/11/Yuba-Spicy-Curry-Electric-Cargo-Bike-Blue.jpg'},
+      {name:'Raleigh Motus', price:1899, img:'https://eco-move.co.uk/wp-content/uploads/2023/02/Raleigh-Motus-Electric-Bike.jpg'},
+      {name:'MiRider One', price:995, img:'https://eco-move.co.uk/wp-content/uploads/2023/03/MiRider-One-Folding-Electric-Bike.jpg'},
+      {name:'Mycle Compact', price:1099, img:'https://eco-move.co.uk/wp-content/uploads/2023/04/Mycle-Compact-Electric-Bike.jpg'}
+    ];
+    const allBikes = [...featured,
+      {name:'Yuba Kombi E5', price:2849, img:'https://eco-move.co.uk/wp-content/uploads/2023/05/Yuba-Kombi-E5-Electric-Cargo-Bike.jpg'},
+      {name:'Raleigh Centros', price:3199, img:'https://eco-move.co.uk/wp-content/uploads/2023/03/Raleigh-Centros.jpg'},
+      {name:'MiRider One GB3', price:1495, img:'https://eco-move.co.uk/wp-content/uploads/2023/03/MiRider-GB3-Electric-Bike.jpg'},
+      {name:'Mycle Classic', price:1199, img:'https://eco-move.co.uk/wp-content/uploads/2023/04/Mycle-Classic.jpg'}
+    ];
+    const accessories = [
+      {name:'Lumos Matrix Helmet', price:179, img:'https://eco-move.co.uk/wp-content/uploads/2022/10/Lumos-Matrix-Smart-Helmet.jpg'},
+      {name:'ABUS Bordo 6000 Lock', price:89, img:'https://eco-move.co.uk/wp-content/uploads/2022/10/ABUS-Bordo-6000-Lock.jpg'},
+      {name:'Yuba Bread Basket', price:199, img:'https://eco-move.co.uk/wp-content/uploads/2023/04/Yuba-Bread-Basket.jpg'},
+      {name:'Yuba 2-Go Bags', price:150, img:'https://eco-move.co.uk/wp-content/uploads/2023/04/Yuba-2-Go-Cargo-Bags.jpg'}
+    ];
+
+    const featuredDiv = document.getElementById('featured-products');
+    featured.forEach(p => {
+      featuredDiv.innerHTML += `<div class='bg-white p-4 rounded shadow text-center'><img loading='lazy' src='${p.img}' class='h-40 w-full object-contain rounded mb-3'/><h3 class='font-semibold'>${p.name}</h3><div class='font-bold mt-1 text-[var(--brand)]'>£${p.price}</div></div>`;
+    });
+
+    const bikeGrid = document.getElementById('bike-grid');
+    allBikes.forEach(p => {
+      bikeGrid.innerHTML += `<div class='bg-white p-4 rounded shadow text-center'><img loading='lazy' src='${p.img}' class='h-48 w-full object-contain rounded mb-3'/><h3 class='font-semibold'>${p.name}</h3><div class='font-bold mt-1 text-[var(--brand)]'>£${p.price}</div></div>`;
+    });
+
+    const accessoryGrid = document.getElementById('accessory-grid');
+    accessories.forEach(a => {
+      accessoryGrid.innerHTML += `<div class='bg-white p-4 rounded shadow text-center'><img loading='lazy' src='${a.img}' class='h-40 w-full object-contain rounded mb-3'/><h3 class='font-semibold'>${a.name}</h3><div class='font-bold mt-1 text-[var(--brand)]'>£${a.price}</div></div>`;
+    });
+
+    function showPage(id){
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>
